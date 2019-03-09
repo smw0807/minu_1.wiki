@@ -17,9 +17,23 @@
 # 2. 미들웨어 
 - 미들웨어 : 사용자의 요청을 처리하면서 지나가는 app.use() 메서드의 콜백함수를 미들웨어라 부름
 - 미들웨어 종류 : logger, body parser, cookie parser, session, static, router
+- 미들웨어는 위에서 아래 순으로 실행하기 때문에 순서로 인해 문제가 발생하지 않도록 조심해야함!!
 ## static 정적파일 제공
 - 정적 파일을 제공할 때 사용하는 미들웨어
 - 정적 파일이란 ? : 변환되지 않는 일반 파일 (css파일, js파일 등)
 - 동적 파일이란 ? : 요청할 때마다 바뀌는 파일
+- express.static() 메서드를 app.use() 메서드의 매개변수로 넣으면됨
+- express.static() 메서드의 매개변수에는 제공할 파일이 들어있는 폴더 이름을 입력
+`app.use(express.static('web'));`
+
+## router
+- 사용자의 요청에 따라 사용자가 필요한 정보를 제공하는 것을 '라우트(route)한다'라고 표현
+- 위의 기능을 수행하는 미들웨어
+- static 미들웨어와는 다르게 app 객체의 속성이라는 것을 주의!
+`app.use(app.router);`
+- 버전 업으로 `app.use(app.router);`이 선언 하지않고 그냥 사용가능 선언은 옛날 방식
+- GET, POST, PUT, DELETE, ALL 메서드를 사용할 수 있음 (app.all() -> 클라이언트의 모든 요청을 처리)
+
+## 응답과 응답 형식
 
 
