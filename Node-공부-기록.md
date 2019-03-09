@@ -1,0 +1,21 @@
+# 1. 서버 생성 및 실행
+웹 서버를 만들 때는 express라는 외부 모듈을 사용함
+npm install express 로 설치
+
+
+// 모듈 추출
+var http = require('http');
+var express = require('express');
+// 웹 서버 생성
+var app = express();
+// 웹 서버 실행
+http.createServer(app).listen(8085, function () {
+  console.log(Server Running....);
+});
+
+
+# 2. 미들웨어 
+- 미들웨어 : 사용자의 요청을 처리하면서 지나가는 app.use() 메서드의 콜백함수를 미들웨어라 부름
+- 미들웨어 종류 : logger, body parser, cookie parser, session, static, router
+## static 정적파일 제공
+
