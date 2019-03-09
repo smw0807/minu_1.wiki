@@ -1,1 +1,2 @@
-Welcome to the minu_1 wiki!
+안녕하세요.<br>
+어서오세요!
