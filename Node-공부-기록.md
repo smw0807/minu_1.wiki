@@ -1,6 +1,6 @@
 # 1. 서버 생성 및 실행
-웹 서버를 만들 때는 express라는 외부 모듈을 사용함
-npm install express 로 설치
+웹 서버를 만들 때는 express라는 외부 모듈을 사용함 <br>
+'npm install express' 로 설치
 
 
 `// 모듈 추출`<br>
