@@ -60,7 +60,7 @@ http://ipaddress:port/path?key1=value1&key2=value2 이런 식으로 사용
 - 동적 라우트 요청 매개변수 <br>
 경로에서 변할 수 있는 부분을 지정하고 라우트함 <br>
 http://ipaddress:port/path/:keyword.... <br>
-이렇게 동적으로 변할 수 있는 부분을 처리하는 라우트를 종적 라우트라 부름<br>
+이렇게 동적으로 변할 수 있는 부분을 처리하는 라우트를 동적 라우트라 부름<br>
 동적 라우에 사용한 식별자를 request.param() 메서드의 매개변수로 넣어 값을 추출할 수 있음<br>
 `all.all('/parameter/:id', function (request, response) {`<br>
   `var id = request.param('id');`<br>
