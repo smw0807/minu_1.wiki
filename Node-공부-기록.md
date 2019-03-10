@@ -35,5 +35,42 @@
 - GET, POST, PUT, DELETE, ALL 메서드를 사용할 수 있음 (app.all() -> 클라이언트의 모든 요청을 처리)
 
 ## 응답과 응답 형식
+- HTML, JSON, XML 등의 형식으로 사용 가능
+- response.send() 메서드의 매개변수에 넣으면 됨
+- HTML 형식은 스크립트 안에서 문자열을 직접 조합하지말고 템플릿 엔진을 사용하는게 좋음
+- JSON 형식은 send() 메서드에 json 형식의 매서드를 넣어주면됨<br>
+(크롬 웹 스토어에서 JSON Formatte 확장 프로그램을 이용하면 json 문자열이 정렬됨 <br>
+https://chrome.google.com/webstore/detail/json-formatter/bcjindcccaagfpapjjmafapmmgkkhgoa?utm_source=InfinityNewtab)
+- XML 형식은 respons.type() 메서드로 데이터 응답 형식을 지정해 주어야 함 <br>
+send() 메서드는 HTML, JSON 형식으로 데이터를 제공하는 기능만 있음<br>
+그냥 html 형식 처럼 output += '~~~'; 이런 식으로 조합해서 실행해도 화면에는 나오지만 <br>
+인터넷 익스플로러에서만 xml 형식의 문자열을 xml 형식으로 출력하고<br>
+다른 웹 브라우저의 경우 그냥 글자만 출력됨<br>
+why?<br>
+Content-Type 속성이 "text/html"로 되어 있기 때문<br>
+이게 중요한 이유는 <br>
+**jQuery를 포함한 대부분의 라이브러리는 요청을 완료하고 Content-Type 속성을 확인해 어떤 형식의 데이터를 수신했는지 알아냄**<br>
+따라서 되도록 맞춰주는 것이 좋음<br>
+xml 형식은 response.type("text/xml");을 입력해주면됨
+
+## 요청과 요청 매개변수
+- 서버는 클라이언트에게 파일 또는 문자열을 제공함으로써 정보를 제공
+- 일반 요청 매개변수 추출 : request.param() 메서드 사용<br>
+http://ipaddress:port/path?key1=value1&key2=value2 이런 식으로 사용
+- 동적 라우트 요청 매개변수 <br>
+경로에서 변할 수 있는 부분을 지정하고 라우트함 <br>
+http://ipaddress:port/path/:keyword.... <br>
+이렇게 동적으로 변할 수 있는 부분을 처리하는 라우트를 종적 라우트라 부름<br>
+동적 라우에 사용한 식별자를 request.param() 메서드의 매개변수로 넣어 값을 추출할 수 있음<br>
+`all.all('/parameter/:id', function (request, response) {`<br>
+  `var id = request.param('id');`<br>
+  `response.send(id);`<br>
+`});`<br>
+http://ipaddress:port/path/test.... <br>
+http://ipaddress:port/path/test1.... <br>
+http://ipaddress:port/path/test3.... <br>
+이런식으로 사용이 가능
+
+ 
 
 
