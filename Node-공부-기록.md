@@ -71,6 +71,12 @@ http://ipaddress:port/path/test1.... <br>
 http://ipaddress:port/path/test3.... <br>
 이런식으로 사용이 가능
 
+## 요청 방식
+- 웹에는 다음과 같은 요청 방식이 있다
+GET : 자원 조회 / POST : 자원 추가 / PUT : 자원 수정 / DELETE : 자원 삭제 <br>
+HEAD : 자원의 메타 데이터 조회 / OPTIONS : 사용 가능한 요청 방식 조회 / TRACE : 테스트 목적의 데이터 조회 <br
+CONNECT : 연결 요청 <br>
+
  
 
 
